@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* Background */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    z-index: -2;
+    transition: 1.5s;
+}
+.bg.active { opacity: 1; }
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.active { display: flex; }
+
+/* Text */
+h1 {
+    font-size: 3em;
+    text-shadow: 0 0 20px #fff;
+}
+
+p {
+    font-size: 1.4em;
+    line-height: 1.8;
+}
+
+/* Button */
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+}
+
+/* Gallery */
+.gallery {
+    column-count: 2;
+    width: 80%;
+    max-width: 350px;
+}
+
+.gallery img {
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.gallery img.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Letter */
+.letter {
+    font-size: 90px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+}
+
+/* Heart beat */
+#heart {
+    font-size: 120px;
+    opacity: 0;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.3);}
+    100% {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUNDS -->
+<div id="bg1" class="bg active" style="background:url('bg1.jpg') center/cover"></div>
+<div id="bg2" class="bg" style="background:url('bg2.jpg') center/cover"></div>
+<div id="bg3" class="bg" style="background:url('bg3.jpg') center/cover"></div>
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+<audio id="photoMusic" loop>
+  <source src="photoMusic.mp3">
+</audio>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+    <h1> Hey Chinnnooodaaaa readyy ahh 🫣😘</h1>
+    <h1 id="countdown">3</h1>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+    <h1>Happyy Birthday Chinnnooodaaaa😘♥️🤌</h1>
+    <button onclick="playPhotoMusic(); startPhotos()">See something special 💖</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" class="screen">
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+    </div>
+
+    <p>
+    Stay focused on your goals 💖<br><br>
+    I'm not going anywhere.<br><br>
+    I'm right behind you, cheering you on & praying for your success everyday ✨
+    </p>
+
+    <button onclick="nextToLetter()">One last thing 💌</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="screen4" class="screen">
+    <div class="letter" onclick="openLetter()">💌</div>
+    <div id="heart">❤️</div>
+
+    <p id="letterText" style="width:85%;"></p>
+</div>
+
+<script>
+/* Countdown */
+let count = 3;
+let el = document.getElementById("countdown");
+
+let t = setInterval(()=>{
+    count--;
+    el.innerHTML = count;
+    if(count==0){
+        clearInterval(t);
+        nextScreen();
+    }
+},1000);
+
+/* BG */
+function changeBG(n){
+    document.getElementById("bg1").classList.remove("active");
+    document.getElementById("bg2").classList.remove("active");
+    document.getElementById("bg3").classList.remove("active");
+    document.getElementById("bg"+n).classList.add("active");
+}
+
+function nextScreen(){
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+}
+
+/* MUSIC */
+function playPhotoMusic(){
+    let m = document.getElementById("photoMusic");
+    m.volume = 0;
+    m.play();
+
+    let fade = setInterval(()=>{
+        if(m.volume < 1){
+            m.volume += 0.1;
+        } else clearInterval(fade);
+    },200);
+}
+
+/* PHOTO ANIMATION */
+function animatePhotos(){
+    let photos = document.querySelectorAll(".gallery img");
+    photos.forEach((p,i)=>{
+        setTimeout(()=>{
+            p.classList.add("show");
+        }, i*700);
+    });
+}
+
+function startPhotos(){
+    document.getElementById("screen2").classList.remove("active");
+    document.getElementById("screen3").classList.add("active");
+    changeBG(2);
+    animatePhotos();
+}
+
+/* NEXT */
+function nextToLetter(){
+    document.getElementById("screen3").classList.remove("active");
+    document.getElementById("screen4").classList.add("active");
+    document.getElementById("photoMusic").pause();
+}
+
+/* LETTER + TYPE EFFECT */
+let text = `Too my honeyyyy gaaa 💕\n\nI know how much you loves me but 🙂‍↔️\n\nDo you know how much she prays for you ? 🥺\n\nListen to this 🫠
+I wish you a best year nannnaaa💞✨`;
+
+function openLetter(){
+    let heart = document.getElementById("heart");
+    heart.style.opacity = "1";
+
+    setTimeout(()=>{
+        heart.style.display = "none";
+        changeBG(3);
+        playLetterMusic();
+        typeText();
+    },1000);
+}
+
+/* TYPE EFFECT */
+function typeText(){
+    let i=0;
+    let el = document.getElementById("letterText");
+    el.innerHTML="";
+
+    let typing = setInterval(()=>{
+        el.innerHTML += text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(typing);
+    },50);
+}
+
+/* MUSIC 2 FADE */
+function playLetterMusic(){
+    let m = document.getElementById("bgMusic");
+    m.volume = 0;
+    m.play();
+
+    let fade = setInterval(()=>{
+        if(m.volume < 1){
+            m.volume += 0.1;
+        } else clearInterval(fade);
+    },200);
+}
+</script>
+
+</body>
+</html>
